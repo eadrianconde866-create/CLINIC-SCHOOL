@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Clinic System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>School Clinic</h1>
+      <p>Student health management and appointment tracking</p>
+    </div>
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#records">Records</a>
+      <a href="#appointments">Appointments</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h2>Welcome to the School Clinic System</h2>
+      <p>Monitor student visits, track medical records, and manage appointments in one place.</p>
+    </section>
+
+    <section id="records" class="section-card">
+      <h2>Student Health Records</h2>
+      <table class="record-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Grade</th>
+            <th>Visit Reason</th>
+            <th>Action Taken</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alex Rivera</td>
+            <td>8</td>
+            <td>Headache</td>
+            <td>Rest and fluids</td>
+          </tr>
+          <tr>
+            <td>Jada Kim</td>
+            <td>10</td>
+            <td>Scraped knee</td>
+            <td>Dressed wound</td>
+          </tr>
+          <tr>
+            <td>Ethan Cruz</td>
+            <td>6</td>
+            <td>Fever</td>
+            <td>Parent notified</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="appointments" class="section-card">
+      <h2>Schedule an Appointment</h2>
+      <form id="appointmentForm" class="form-panel">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" name="studentName" required>
+
+        <label for="grade">Grade</label>
+        <select id="grade" name="grade">
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+        </select>
+
+        <label for="reason">Reason for Visit</label>
+        <textarea id="reason" name="reason" rows="4" required></textarea>
+
+        <button type="submit">Submit Request</button>
+      </form>
+      <div id="appointmentMessage" class="message"></div>
+    </section>
+
+    <section id="contact" class="section-card">
+      <h2>Clinic Contact</h2>
+      <p>For urgent assistance, contact the nurse's office or send a message through the school portal.</p>
+      <ul>
+        <li>Phone: (123) 456-7890</li>
+        <li>Email: clinic@school.edu</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>School Clinic System &copy; 2026</p>
+  </footer>
+
+  <style>
+    :root{--accent:#2b7a78;--muted:#f4f4f7;--card:#ffffff}
+    *{box-sizing:border-box;font-family:Segoe UI,Roboto,Arial}
+    body{margin:0;background:linear-gradient(180deg,#f6fbfb,#eef6f6);color:#123}
+    .site-header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:var(--card);box-shadow:0 2px 8px rgba(18,36,48,0.06);}
+    .brand h1{margin:.1rem 0;color:var(--accent)}.brand p{margin:0;color:#456;font-size:.95rem}
+    .main-nav a{margin-left:14px;color:#234;text-decoration:none;padding:6px 10px;border-radius:6px}
+    .main-nav a:hover{background:var(--muted)}
+    main{max-width:1000px;margin:28px auto;padding:0 18px}
+    .hero{padding:28px;background:linear-gradient(90deg,#fff,#fbffff);border-radius:10px;margin-bottom:18px}
+    .section-card{background:var(--card);padding:18px;border-radius:10px;margin-bottom:16px;box-shadow:0 4px 14px rgba(12,24,36,0.04)}
+    .record-table{width:100%;border-collapse:collapse;margin-top:12px}
+    .record-table th,.record-table td{border-bottom:1px solid #eef;padding:10px;text-align:left}
+    .form-panel{display:grid;grid-template-columns:1fr 160px;gap:12px;align-items:start}
+    .form-panel label{grid-column:span 2}
+    .form-panel input,.form-panel select,.form-panel textarea{padding:8px;border:1px solid #dde;border-radius:6px;width:100%}
+    .form-panel button{grid-column:span 2;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer}
+    .message{margin-top:12px;color:green}
+    #appointmentsList{margin-top:12px}
+    .appt{display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px dashed #e6f2f2;border-radius:8px;margin-bottom:8px;background:#fbffff}
+    .appt small{color:#456}
+    .btn-danger{background:#c0392b;color:#fff;padding:6px 8px;border-radius:6px;border:none;cursor:pointer}
+    .site-footer{text-align:center;padding:12px;color:#456}
+    @media(max-width:600px){.form-panel{grid-template-columns:1fr}.form-panel label{grid-column:1}}
+  </style>
+
+  <script>
+    // Simple appointment storage using localStorage
+    (function(){
+      const form = document.getElementById('appointmentForm');
+      const msg = document.getElementById('appointmentMessage');
+      const list = document.getElementById('appointmentsList');
+
+      function load(){
+        const data = JSON.parse(localStorage.getItem('schoolClinicAppointments')||'[]');
+        render(data);
+      }
+
+      function save(data){
+        localStorage.setItem('schoolClinicAppointments', JSON.stringify(data));
+        render(data);
+      }
+
+      function render(items){
+        list.innerHTML = '';
+        if(items.length===0){ list.innerHTML = '<p>No appointments scheduled.</p>'; return }
+        items.forEach((it,idx)=>{
+          const el = document.createElement('div'); el.className='appt';
+          el.innerHTML = '<div><strong>'+escapeHtml(it.name)+'</strong> <small>Grade '+escapeHtml(it.grade)+'</small><div><small>'+escapeHtml(it.reason)+'</small></div></div>';
+          const del = document.createElement('button'); del.className='btn-danger'; del.textContent='Delete';
+          del.addEventListener('click',()=>{ if(!confirm('Delete this appointment?'))return; items.splice(idx,1); save(items); showMessage('Appointment deleted'); });
+          el.appendChild(del); list.appendChild(el);
+        });
+      }
+
+      function showMessage(t){ msg.textContent = t; setTimeout(()=>msg.textContent='',2500); }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = form.studentName.value.trim();
+        const grade = form.grade.value;
+        const reason = form.reason.value.trim();
+        if(!name||!reason){ showMessage('Please complete required fields'); return }
+        const data = JSON.parse(localStorage.getItem('schoolClinicAppointments')||'[]');
+        data.push({name,grade,reason,ts:Date.now()});
+        save(data);
+        form.reset();
+        showMessage('Appointment request submitted');
+      });
+
+      function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+      // initialize
+      document.addEventListener('DOMContentLoaded', load);
+      // if DOMContentLoaded already fired
+      if(document.readyState==='complete' || document.readyState==='interactive') load();
+    })();
+  </script>
+</body>
+</html>
